@@ -7,14 +7,17 @@ RisuAI용 국정 운영 시뮬레이션 봇 **국정실험실 v6.0**의 비공�
 
 아카라이브와 RisuAI(RisuRealm)에서 가져왔습니다.
 
-| 구분 | 링크 |
-|---|---|
-| 원작 | https://realm.risuai.net/character/abfaeae2-0e88-426b-9640-1a12b6426932 |
-| 1차 개조 | https://realm.risuai.net/character/f0d6b985-df85-41ca-8210-c05035f33aa3 |
-| 이 저장소의 원본 (v6.0, 제작: coNNected) | https://realm.risuai.net/character/e3bb1ceb-550c-4a25-a621-4145b8c6b83f |
-| 아카라이브 관련 글 (사용 가이드에 링크된 글) | https://arca.live/b/characterai/154778400 |
-| 아카라이브 v6.0 사용 가이드 (작성자: 삼겹살) | https://arca.live/b/characterai/154858035 |
-| 전용 프롬프트 (미포함) | https://realm.risuai.net/character/023a6e2b-9acb-4f98-bfec-ffdf4fbda8c4 |
+| 구분 | 아카라이브 | RisuRealm |
+|---|---|---|
+| 원작 | https://arca.live/b/characterai/136630827 | https://realm.risuai.net/character/abfaeae2-0e88-426b-9640-1a12b6426932 |
+| 1차 개조 | https://arca.live/b/characterai/150911182 | https://realm.risuai.net/character/f0d6b985-df85-41ca-8210-c05035f33aa3 |
+| **이 저장소의 원본: v6.0** (아카라이브: 삼겹살 / 카드 제작자 표기: coNNected) | https://arca.live/b/characterai/154778400 | https://realm.risuai.net/character/e3bb1ceb-550c-4a25-a621-4145b8c6b83f |
+
+- v6.0 사용 가이드 (삼겹살): https://arca.live/b/characterai/154858035
+- 전용 프롬프트 (미포함): https://realm.risuai.net/character/023a6e2b-9acb-4f98-bfec-ffdf4fbda8c4
+- v6.0 제작자가 밝힌 참고 자료: [페이즈/모드 전환 방법](https://arca.live/b/characterai/147404189), [설정 패널](https://arca.live/b/characterai/154237746)
+
+v6.0이 불안정하면 제작자가 따로 배포한 [v5.9](https://arca.live/b/characterai/154974858)를 써 보세요.
 
 ## 라이선스
 
