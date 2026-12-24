@@ -1,0 +1,7 @@
+{
+  "comment": "prethinkingrequest",
+  "in": "<pre_thinking>([\\s\\S]*?)<\\/pre_thinking>",
+  "out": "{{#if {{greater_equal::{{chat_index}}::{{? {{lastmessageid}}-12}}}}}}$1{{/if}}",
+  "type": "editprocess",
+  "ableFlag": false
+}

@@ -1,0 +1,7 @@
+{
+  "comment": "report header",
+  "in": "<report_header>\\s*Date:\\s*([\\s\\S]*?)\\s*<\\/report_header>",
+  "out": "{{#when {{greater_equal::{{chat_index}}::{{? {{lastmessageid}}-12}}}}}}\n{{#when::{{? ($lang==1)}}::or::{{? ($lang==3)}}}}\n<div class=\"report-title\">\n  <div class=\"report-decoration\"></div>\n  <div class=\"date-display\">Monthly Brief for $1</div>\n  <div class=\"report-decoration\"></div>\n</div>\n{{:else}}\n<div class=\"report-title\">\n  <div class=\"report-decoration\"></div>\n  <div class=\"date-display\">$1 월간 보고서</div>\n  <div class=\"report-decoration\"></div>\n</div>\n{{/when}}\n{{:else}}\n$1\n{{/when}}",
+  "type": "editdisplay",
+  "ableFlag": false
+}

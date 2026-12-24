@@ -1,0 +1,7 @@
+{
+  "comment": "setvar6",
+  "in": "\\[EndTutorial]",
+  "out": "{{setvar::tutorial::1}}",
+  "type": "editoutput",
+  "ableFlag": false
+}

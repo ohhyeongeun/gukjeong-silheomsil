@@ -1,0 +1,466 @@
+<style>
+/* --- 폰트 임포트 (상단에 없다면 필요) --- */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+/* 모든 details 요소에 대한 공통 스타일 */
+/* 기본 details 스타일 */
+details {
+  margin: 0.5em 0;
+  padding: 0;
+  background-color: transparent;
+  border: none;
+  font-family: sans-serif;
+}
+
+/* 기본 summary 스타일 */
+summary {
+  border-bottom: 1px solid rgba(255,255,255,0.2);
+  padding: 0.4em 0.2em;
+  margin-bottom: 0.4em;
+  font-weight: bold;
+  font-size: 1em;
+  color: #FFCC00;
+  cursor: pointer;
+  user-select: none;
+  outline: none;
+  transition: background-color 0.2s;
+}
+
+summary:hover {
+  background-color: rgba(255,255,255,0.1);
+}
+
+summary::-webkit-details-marker {
+  color: #FFCC00;
+}
+
+.report-title {
+  border: 2px solid rgba(255,255,255,0.4);
+  border-radius: 10px;
+  padding: 1.5em 1em;
+  margin: 1.5em 0;
+  background: linear-gradient(to bottom, rgba(40,40,80,0.3), rgba(30,30,60,0.5));
+  font-family: sans-serif;
+  text-align: center;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+.date-display {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #FFCC00;
+  margin: 0.3em 0;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+  letter-spacing: 1px;
+}
+.report-decoration {
+  display: block;
+  width: 60%;
+  height: 2px;
+  margin: 0.8em auto;
+  background: linear-gradient(to right, transparent, rgba(255,204,0,0.7), transparent);
+}
+/* === 정책 리스트 스타일 (Collapsible Policy List) === */
+
+/* 전체 컨테이너 */
+.policy-list-wrapper {
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  padding: 15px;
+  margin: 1.5em 0;
+  background: rgba(255, 255, 255, 0.05); /* 반투명 배경 */
+  color: #f0f0f0 !important; /* 글자색 강제 화이트 */
+  font-family: sans-serif;
+  line-height: 1.6;
+}
+
+/* 카테고리 제목 (###) */
+.policy-list-wrapper h3 {
+  margin-top: 20px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 204, 0, 0.5); /* 노란색 포인트 */
+  padding-bottom: 5px;
+  color: #FFCC00 !important;
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+/* 개별 정책 아이템 (Details) */
+details.policy-entry {
+  background-color: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 6px;
+  margin-bottom: 8px;
+  transition: all 0.2s ease;
+}
+
+details.policy-entry:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+details.policy-entry[open] {
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 204, 0, 0.3);
+}
+
+/* 클릭 가능한 헤더 부분 (Summary) */
+summary.policy-trigger {
+  display: flex;
+  align-items: center;
+  padding: 10px;
+  cursor: pointer;
+  list-style: none; /* 기본 삼각형 제거 */
+  outline: none;
+}
+
+/* 기본 삼각형 제거 (크롬/사파리 호환) */
+summary.policy-trigger::-webkit-details-marker {
+  display: none;
+}
+
+/* 상태 뱃지 (Status Badge) */
+.policy-badge {
+  display: inline-block;
+  padding: 3px 8px;
+  margin-right: 10px;
+  border-radius: 4px;
+  font-size: 0.85em;
+  font-weight: bold;
+  color: #ffffff !important;
+  background-color: #3498db; /* 기본 파란색 */
+  text-shadow: 0 1px 2px rgba(0,0,0,0.3);
+  flex-shrink: 0; /* 뱃지 너비 고정 */
+  min-width: 60px;
+  text-align: center;
+}
+
+/* 정책 이름 */
+.policy-title {
+  font-weight: bold;
+  color: #fff !important;
+  font-size: 1.05em;
+}
+
+/* 펼쳐지는 설명 내용 */
+.policy-body {
+  padding: 10px 15px 15px 15px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+  color: #ddd !important;
+  font-size: 0.95em;
+  margin-top: -2px;
+}
+/* === 뉴스페이퍼 (색상 강제 고정 버전) === */
+.newspaper-simple-wrapper {
+  background-color: #f4f1ea; /* 미색 배경 */
+  padding: 20px;
+  border: 1px solid #d4d1ca;
+  font-family: 'Georgia', 'Noto Serif KR', serif;
+  line-height: 1.6;
+  margin: 1.5em 0;
+  box-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+  
+  /* [핵심 1] 이 박스 자체의 글자색 고정 */
+  color: #222222 !important; 
+}
+
+/* [핵심 2] '이 박스 안의 모든 하위 요소'를 싸잡아서 색상 강제 상속 */
+/* 글로벌 CSS가 p, span, div, strong 등에 색을 걸어놔도 다 무시됨 */
+.newspaper-simple-wrapper * {
+  color: #222222 !important;
+}
+
+/* [핵심 3] 제목만 조금 더 진하게 (선택사항) */
+.newspaper-simple-wrapper h3 {
+  font-weight: 800;
+  border-bottom: 2px solid #222 !important; /* 밑줄 색도 강제 */
+  background-color: transparent !important;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  font-size: 1.3em;
+  padding-bottom: 5px;
+  
+  /* 제목도 색상은 검정 고정 */
+  color: #000000 !important; 
+}
+
+/* [핵심 4] 강조(Bold)도 색깔 튀지 않게 진한 검정으로 고정 */
+.newspaper-simple-wrapper strong,
+.newspaper-simple-wrapper b {
+  font-weight: bold;
+  color: #000000 !important; /* 본문(#222)보다 아주 살짝 더 진하게 */
+}
+
+/* 리스트 스타일 */
+.newspaper-simple-wrapper ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.newspaper-simple-wrapper li {
+  list-style-type: square;
+  margin-bottom: 6px;
+}
+/* === 스테이터스 윈도우 (CSS Only 버전) === */
+
+/* 1. 전체 박스 디자인 */
+.status-wrapper {
+  background: rgba(30, 30, 40, 0.95); /* 진한 남색 배경 */
+  border: 1px solid rgba(255, 204, 0, 0.3); /* 골드 테두리 */
+  border-radius: 8px;
+  padding: 20px;
+  margin: 1.5em 0;
+  color: #f0f0f0 !important; /* 기본 글자색 화이트 */
+  font-family: 'Consolas', 'Monaco', 'Courier New', monospace; /* 데이터 느낌 물씬 나는 폰트 */
+  line-height: 1.6;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+}
+
+/* === 상단 타이틀 (Date & Country) === */
+.status-header-group {
+  text-align: center;
+  margin-bottom: 20px;
+  padding-bottom: 15px;
+  border-bottom: 2px solid rgba(255, 204, 0, 0.6); /* 상단 그룹 구분선 */
+}
+
+.status-date {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 0.9em;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.status-country {
+  color: #FFCC00 !important; /* 골드 포인트 */
+  font-size: 1.8em;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+  font-family: sans-serif; /* 국가는 임팩트 있게 고딕체 */
+}
+
+/* 3. 카테고리 제목 (### -> h3) */
+.status-wrapper h3 {
+  color: #FFCC00 !important;
+  border-bottom: 2px solid rgba(255, 204, 0, 0.6);
+  padding-bottom: 5px;
+  margin-top: 25px;
+  margin-bottom: 10px;
+  font-size: 1.1em;
+  text-transform: uppercase; /* 대문자 강제 변환 */
+  letter-spacing: 1px;
+  font-family: sans-serif; /* 제목은 고딕으로 깔끔하게 */
+}
+
+/* 4. 마크다운 리스트 (ul, li) 스타일링 */
+.status-wrapper ul {
+  list-style: none; /* 기본 불렛 제거 */
+  padding: 0;
+  margin: 0;
+}
+
+.status-wrapper li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07); /* 얇은 구분선 */
+  padding: 6px 0 6px 15px; /* 왼쪽 여백 확보 */
+  position: relative;
+  font-size: 0.95em;
+  color: #e0e0e0 !important;
+}
+
+/* 마지막 줄은 선 제거 */
+.status-wrapper li:last-child {
+  border-bottom: none;
+}
+
+/* 5. 리스트 앞의 커스텀 불렛 (골드 사각형) */
+.status-wrapper li::before {
+  content: "■"; /* 네모 모양 */
+  position: absolute;
+  left: 0;
+  top: 7px; /* 위치 미세 조정 */
+  font-size: 0.7em;
+  color: #FFCC00; /* 골드 포인트 */
+}
+
+/* 다크 테마 배경 (데모용) */
+body {
+  background: #1a1a1a;
+  color: #f0f0f0;
+  padding: 20px;
+}
+
+/* --- 기본 UI 스타일 --- */
+#settings-toggle { display: none; }
+
+/* 톱니바퀴 버튼 (디자인 통일) */
+.btn-settings {
+    position: fixed; top: 20px; right: 20px; width: 50px; height: 50px;
+    /* 배경: 상태창 배경색과 동일 */
+    background: linear-gradient(145deg, #13151c, #1c1f29);
+    /* 테두리: 은은한 블루 그레이 */
+    border: 1px solid rgba(138,162,204,0.3);
+    border-radius: 50%;
+    color: #8aa2cc; /* 아이콘 색상: 헤더 색상 */
+    font-size: 24px; display: flex; align-items: center; justify-content: center;
+    cursor: pointer; z-index: 1000; transition: all 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+.btn-settings:hover {
+    border-color: #8aa2cc;
+    color: #d8e3f8;
+    transform: rotate(90deg);
+    box-shadow: 0 0 15px rgba(138,162,204,0.2);
+}
+
+/* 설정 패널 (디자인 통일) */
+.settings-panel {
+    position: fixed; top: 0; right: -350px; width: 320px; height: 100vh;
+    /* 배경: .a-body, .a-status-window 톤앤매너 */
+    background-color: #0e1015;
+    border-left: 1px solid rgba(138,162,204,0.2);
+    box-shadow: -5px 0 20px rgba(0,0,0,0.6);
+    transition: right 0.3s ease-in-out;
+    z-index: 990; padding: 80px 20px 20px 20px; box-sizing: border-box;
+    color: #c5d0e6; /* 기본 텍스트 색상 */
+    font-family: 'Noto Sans KR', sans-serif;
+    overflow-y: auto;
+}
+#settings-toggle:checked ~ .settings-panel { right: 0; }
+
+/* 패널 헤더 */
+.panel-header {
+    /* 폰트: .a-header 스타일 */
+    font-family: 'Rajdhani', sans-serif;
+    border-bottom: 1px solid rgba(138,162,204,0.2);
+    padding-bottom: 10px; margin-bottom: 20px;
+    font-size: 1.6rem; font-weight: 700;
+    color: #8aa2cc; /* 포인트 컬러 */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    text-align: center;
+}
+
+/* 섹션 박스 (.a-item 스타일 적용) */
+.setting-section {
+    margin-bottom: 20px;
+    /* 배경: 반투명 블루 그레이 */
+    background: rgba(25,30,40,0.6);
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid rgba(138,162,204,0.1);
+    box-shadow: inset 0 1px 2px rgba(0,0,0,0.2);
+}
+
+/* 섹션 제목 (.a-item-label 스타일) */
+.section-title {
+    color: #8aa2cc;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 600;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+    display: block;
+    letter-spacing: 0.5px;
+    border-bottom: 1px dashed rgba(138,162,204,0.15);
+    padding-bottom: 5px;
+}
+
+.btn-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+.btn-full { display: flex; flex-direction: column; gap: 8px; }
+
+/* 커스텀 버튼 (.a-summary, .a-level-badge 스타일 혼합) */
+.custom-btn {
+    all: unset; display: inline-block;
+    /* 배경: 그라디언트 버튼 */
+    background: linear-gradient(145deg, #26344b, #344668);
+    color: #d8e3f8;
+    padding: 10px 5px; border-radius: 6px;
+    cursor: pointer; text-align: center;
+    font-size: 0.9rem; font-weight: 600;
+    border: 1px solid rgba(138,162,204,0.3);
+    transition: all 0.2s ease; box-sizing: border-box; width: 100%;
+    font-family: 'Noto Sans KR', sans-serif;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+.custom-btn:hover {
+    /* 호버 시 더 밝게 */
+    background: linear-gradient(145deg, #2f405d, #3e547a);
+    border-color: #8aa2cc;
+    color: #ffffff;
+    box-shadow: 0 0 8px rgba(138,162,204,0.3);
+}
+.custom-btn:active { transform: translateY(1px); box-shadow: none; }
+
+/* 상태창 리롤 강조 버튼 (초록색 계열 그라디언트) */
+.status-btn {
+    background: linear-gradient(145deg, #1b5e20, #2e7d32);
+    border-color: #4caf50;
+    color: #e8f5e9;
+}
+.status-btn:hover {
+    background: linear-gradient(145deg, #2e7d32, #43a047);
+    border-color: #81c784;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.4);
+}
+/* 퀵 토글 버튼 스타일 (모서리 둥근 네모) */
+.btn-quick-toggle {
+    position: fixed;
+    top: 80px; /* 톱니바퀴(20px+50px) 아래에 배치 */
+    right: 21px;
+    width: 48px;
+    height: 48px;
+    border-radius: 8px; /* 둥근 모서리 */
+    cursor: pointer;
+    z-index: 998; /* 설정창보다는 아래, 채팅보다는 위 */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 800;
+    font-size: 30px;
+    line-height: 1;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.4);
+    transition: all 0.2s ease;
+    border: 2px solid transparent;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+padding-top: 4px; 
+box-sizing: border-box;
+}
+
+.btn-quick-toggle:active {
+    transform: scale(0.95);
+}
+
+/* ON 상태 (녹색) */
+.mode-on {
+    background: linear-gradient(145deg, #2e7d32, #43a047);
+    color: #ffffff;
+    border-color: #a5d6a7;
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.4);
+}
+
+/* OFF 상태 (회색) */
+.mode-off {
+    background: linear-gradient(145deg, #37474f, #455a64);
+    color: #b0bec5;
+    border-color: #546e7a;
+}
+/* [NEW] 활성화된 버튼 스타일 (테두리 발광 효과) */
+.btn-active {
+    /* 배경: 기본 버튼보다 살짝만 밝게 유지 (튀지 않게) */
+    background: #37474f !important;
+    
+    /* 글자색: 확실한 흰색으로 강조 */
+    color: #ffffff !important;
+    
+    /* 테두리: 밝은 하늘색으로 두껍게 */
+    border: 2px solid #82aaff !important;
+    
+    /* 그림자: 밖으로 퍼지는 빛 + 안으로 맺히는 빛 (발광 효과) */
+    box-shadow: 0 0 15px rgba(130, 170, 255, 0.7), inset 0 0 5px rgba(130, 170, 255, 0.3) !important;
+    
+    font-weight: 800; /* 폰트 더 굵게 */
+}
+</style>

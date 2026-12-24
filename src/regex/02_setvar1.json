@@ -1,0 +1,7 @@
+{
+  "comment": "setvar1",
+  "in": "<policy_list>([\\s\\S]*?)<\\/policy_list>",
+  "out": "{{setvar::POLICIES::$1}}\n<policy_list>$1</policy_list>",
+  "type": "editoutput",
+  "ableFlag": false
+}

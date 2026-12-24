@@ -1,0 +1,3 @@
+## Output Language Directive
+
+{{#if {{? ($lang==1)}}}}Output all text in English. Translate all proper nouns(e.g. names of government agencies) to English.{{/if}}{{#if {{? ($lang==2)}}}}Output text in Korean. Keep headers for sections in English. Translate all proper nouns(e.g. names of government agencies) to Korean.{{/if}}{{#if {{? ($lang==3)}}}}Output text in English. Keep all proper nouns(e.g. names of government agencies) in the original language. (Example: Bundestag of Bundesrepublik Deutschland){{/if}}{{#if {{? ($lang==4)}}}}Output text in Korean. Keep headers for sections and all proper nouns(e.g. names of government agencies) in the original language. (Example: Bundesrepublik Deutschland의 Bundestag){{/if}}

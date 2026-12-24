@@ -1,0 +1,7 @@
+{
+  "comment": "pre thinking",
+  "in": "<pre_thinking>([\\s\\S]*?)<\\/pre_thinking>",
+  "out": "<details>\n<summary>{{#when::{{? $lang==1}}::or::{{? $lang==3}}}}Pre-thinking Process{{:else}}사전 구상 과정{{/when}}</summary>\n\n$1\n\n</details>",
+  "type": "editdisplay",
+  "ableFlag": false
+}

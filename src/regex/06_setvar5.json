@@ -1,0 +1,7 @@
+{
+  "comment": "setvar5",
+  "in": "(\\[EXCEPTION:OOC\\])",
+  "out": "{{setvar::MODE::0}}\n$1",
+  "type": "editoutput",
+  "ableFlag": false
+}

@@ -1,0 +1,25 @@
+{
+  "name": "국정실험실",
+  "creator": "coNNected",
+  "character_version": "6.0",
+  "tags": [],
+  "source": [
+    "risurealm:e3bb1ceb-550c-4a25-a621-4145b8c6b83f"
+  ],
+  "creation_date": 1763654151733,
+  "modification_date": 1764151294,
+  "assets": [
+    {
+      "type": "x-risu-asset",
+      "uri": "__asset:0",
+      "name": "title",
+      "ext": "jpg"
+    },
+    {
+      "type": "icon",
+      "uri": "ccdefault:",
+      "name": "main",
+      "ext": "png"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "comment": "internal notes",
+  "in": "<internal_notes>([\\s\\S]*?)<\\/internal_notes>",
+  "out": "<details>\n<summary>{{#when::{{? $lang==1}}::or::{{? $lang==3}}}}Internal Notes{{:else}}내부 데이터{{/when}}</summary>\n\n$1\n\n</details>",
+  "type": "editdisplay",
+  "ableFlag": false
+}

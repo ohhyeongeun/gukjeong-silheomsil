@@ -1,0 +1,7 @@
+{
+  "comment": "setvar3",
+  "in": "<internal_notes>([\\s\\S]*?)<\\/internal_notes>",
+  "out": "{{setvar::NOTES::$1}} \n<internal_notes>$1</internal_notes>",
+  "type": "editoutput",
+  "ableFlag": false
+}

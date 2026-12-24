@@ -1,0 +1,7 @@
+{
+  "comment": "request2",
+  "in": "(\\*\\*\\[데이터 집계 완료. 비서와 대화하려면 '계속'을 입력하세요.]\\*\\*)",
+  "out": "{{#if {{greater_equal::{{chat_index}}::{{? {{lastmessageid}}-1}}}}}}$1{{/if}}",
+  "type": "editprocess",
+  "ableFlag": false
+}

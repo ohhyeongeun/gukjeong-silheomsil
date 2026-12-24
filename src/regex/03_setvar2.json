@@ -1,0 +1,7 @@
+{
+  "comment": "setvar2",
+  "in": "<status_window>([\\s\\S]*?)<\\/status_window>",
+  "out": "{{setvar::STATUS::$1}} {{setvar::MODE::0}}\n<status_window>$1</status_window>",
+  "type": "editoutput",
+  "ableFlag": false
+}

@@ -1,0 +1,50 @@
+{
+  "bias": [],
+  "viewScreen": "none",
+  "utilityBot": false,
+  "sdData": [
+    [
+      "always",
+      "solo, 1girl"
+    ],
+    [
+      "negative",
+      ""
+    ],
+    [
+      "|character's appearance",
+      ""
+    ],
+    [
+      "current situation",
+      ""
+    ],
+    [
+      "$character's pose",
+      ""
+    ],
+    [
+      "$character's emotion",
+      ""
+    ],
+    [
+      "current location",
+      ""
+    ]
+  ],
+  "largePortrait": false,
+  "lorePlus": false,
+  "inlayViewScreen": false,
+  "newGenData": {
+    "prompt": "",
+    "negative": "",
+    "instructions": "",
+    "emotionInstructions": ""
+  },
+  "vits": {},
+  "lowLevelAccess": true,
+  "prebuiltAssetCommand": "",
+  "prebuiltAssetExclude": [],
+  "prebuiltAssetStyle": "",
+  "license": ""
+}

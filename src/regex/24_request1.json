@@ -1,0 +1,7 @@
+{
+  "comment": "request1",
+  "in": "(\\*\\*\\d+\\. Policy List\\*\\*)",
+  "out": "{{#if {{greater_equal::{{chat_index}}::{{? {{lastmessageid}}-1}}}}}}$1{{/if}}",
+  "type": "editprocess",
+  "ableFlag": false
+}

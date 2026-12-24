@@ -1,0 +1,7 @@
+{
+  "comment": "setvar4",
+  "in": "(\\[Phase:StartSimulation\\])",
+  "out": "{{setvar::MODE::1}} {{setvar::tutorial::1}}\n$1",
+  "type": "editoutput",
+  "ableFlag": false
+}

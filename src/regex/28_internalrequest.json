@@ -1,0 +1,7 @@
+{
+  "comment": "internalrequest",
+  "in": "<internal_notes>([\\s\\S]*?)<\\/internal_notes>",
+  "out": "{{#if {{greater_equal::{{chat_index}}::{{? {{lastmessageid}}-12}}}}}}$1{{/if}}",
+  "type": "disabled",
+  "ableFlag": false
+}

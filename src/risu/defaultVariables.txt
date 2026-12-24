@@ -1,0 +1,12 @@
+lang=0
+PHASE=1
+POLICIES="0"
+STATUS="0"
+NOTES="0"
+P_POLICIES="0"
+P_STATUS="0"
+P_NOTES="0"
+tutorial=0
+gen_model=0
+MODE=1
+max_retries=5
