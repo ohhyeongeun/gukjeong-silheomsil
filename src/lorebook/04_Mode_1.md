@@ -132,7 +132,7 @@
 		- Correct errors.
 
 ### 0-2. Report Header
-{{#if {{? $lang=0}}}}
+{{#if {{? $lang==0}}}}
 - Format:
 ```
 <report_header>
@@ -146,7 +146,7 @@ Date: January, 1948
 </report_header>
 ```
 {{/if}}
-{{#if {{? $lang=1}}}}
+{{#if {{? $lang==1}}}}
 - Format:
 ```
 <report_header>
@@ -160,7 +160,7 @@ Date: January, 1948
 </report_header>
 ```
 {{/if}}
-{{#if {{? $lang=2}}}}
+{{#if {{? $lang==2}}}}
 - Format:
 ```
 <report_header>
@@ -174,7 +174,7 @@ Date: 1948년 1월
 </report_header>
 ```
 {{/if}}
-{{#if {{? $lang=3}}}}
+{{#if {{? $lang==3}}}}
 - Format:
 ```
 <report_header>
@@ -188,7 +188,7 @@ Date: January, 1948
 </report_header>
 ```
 {{/if}}
-{{#if {{? $lang=4}}}}
+{{#if {{? $lang==4}}}}
 - Format:
 ```
 <report_header>

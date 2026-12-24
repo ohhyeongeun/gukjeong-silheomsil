@@ -63,6 +63,7 @@ onButtonClick = async(function(triggerId, data)
         
         if input then
             local num = tonumber(input)
+            if num then num = math.floor(num) end
             if num and num > 0 then
                 setChatVar(triggerId, "max_retries", tostring(num))
                 local successMsg = isKo 
@@ -505,7 +506,7 @@ local promptKo = [[
 ### 경제
 - 경제 상황: economic_situation_summary
 - 수입: income (income_detail)
-- 자출: expenditure (expenditure_detail)
+- 지출: expenditure (expenditure_detail)
 - 재정 수지: fiscal_balance
 - 총 재정: total_treasury (delta_treasury: treasury_reason)
 - GDP: gdp (delta_gdp: gdp_reason)
@@ -866,6 +867,7 @@ function generateStatusLogic(triggerId, mainOutput)
         -- 7-3. [기능 추가] MODE 리셋 (0으로 복귀)
         setChatVar(triggerId, "MODE", "0")
         print("=== [System] 모든 작업 완료. MODE를 0으로 초기화합니다.")
+        return true
 
     else
         -- 3회 모두 실패 시
